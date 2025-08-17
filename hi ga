@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffeef5;
+      font-family: "Poppins", sans-serif;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background: #ff7ca8;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 10;
+    }
+    button:hover {
+      background: #ff4d85;
+    }
+
+    .envelope-container {
+      margin-top: 30px;
+      transition: opacity 1s ease;
+    }
+
+    .envelope {
+      position: relative;
+      width: 200px;
+      height: 120px;
+      background: #ffb6c1;
+      margin: auto;
+      transform: scale(0);
+      transition: transform 0.5s ease;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-bottom: 60px solid #ff8ca1;
+      transform-origin: top;
+      transition: transform 1s ease;
+    }
+
+    .show .envelope {
+      transform: scale(1);
+    }
+
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .letter-page {
+      position: fixed;
+      top: 100%;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: white;
+      padding: 40px;
+      font-size: 18px;
+      line-height: 1.6;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+      overflow-y: auto;
+      opacity: 0;
+      transition: top 1s ease, opacity 1s ease;
+    }
+
+    .letter-page.show {
+      top: 0;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <button id="openBtn">Press Me 💌</button>
+
+  <div class="envelope-container" id="envelopeContainer">
+    <div class="envelope">
+      <div class="flap"></div>
+    </div>
+  </div>
+
+  <div class="letter-page" id="letterPage">
+    <h2>My Love ❤️</h2>
+    <p>
+      Ga, I’m sorry sa tanan nako nabuhat ha.  
+      Nasakitan napud tika, and I never wanted to make you feel that way.  
+      She nakug ingon na dili, ga… I will try my best jud to avoid talking to others,  
+      kay ikaw ra jud akong gusto, ikaw ra jud akong pili-on always.  
+    </p>
+    <p>
+      Please forgive me sa akong mga shortcomings.  
+      I know I’m not perfect, but ga, I promise to keep learning and to love you better each day.  
+      I don’t ever want to lose you. ga im sorry jud ha i promised a lot of times na but what did i do? i hurt you over and over again.
+i wish i can be perfect ga, but ga i promise i will be more sensible more senposible for my actions ga i promise i wot hurt you na jud ga please i dont want to lose you ga u mean so much to me, ga please dont leave me i cant live na ga if wala ka ga please. i will lessen all of the things or talking with others ga please i dont wanna lose you ga. Ga im really sorry ha i promise that i will make up for all the 
+shortcomings i mead from hurting u everytime ga im really sorry ha. please forgive me baby me baby please i love u sm! ❤️
+    </p>
+  </div>
+
+  <script>
+    const btn = document.getElementById("openBtn");
+    const envelopeContainer = document.getElementById("envelopeContainer");
+    const envelope = document.querySelector(".envelope");
+    const flap = document.querySelector(".flap");
+    const letterPage = document.getElementById("letterPage");
+
+    btn.addEventListener("click", () => {
+      // Show envelope
+      envelopeContainer.classList.add("show");
+      setTimeout(() => {
+        envelope.classList.add("open");
+      }, 800);
+
+      // After flap opens, fade envelope and show letter
+      setTimeout(() => {
+        envelopeContainer.style.opacity = "0";
+      }, 2000);
+
+      setTimeout(() => {
+        letterPage.classList.add("show");
+      }, 2800);
+    });
+  </script>
+</body>
+</html>
